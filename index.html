@@ -324,10 +324,15 @@
       box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.22);
     }
 
+    .court-frame.full-court-mode {
+      max-width: 390px;
+    }
+
     .court-frame svg {
       display: block;
       width: 100%;
       height: auto;
+      max-height: 64vh;
       user-select: none;
     }
 
@@ -453,17 +458,24 @@
 
     <div class="category-bar" role="group" aria-label="Playbook Categories">
       <button id="catTexas" class="cat-btn active" type="button">Texas (3-Out, 2-In Offense)</button>
-      <button id="catPress" class="cat-btn" type="button" disabled title="Coming soon">4-1 (Press Break)</button>
+      <button id="catPress" class="cat-btn" type="button">4-1 (Press Break)</button>
       <button id="catInbounds" class="cat-btn" type="button" disabled title="Coming soon">Inbounds Plays</button>
     </div>
 
     <div id="texasSubBar" class="subplay-bar" role="group" aria-label="Texas Options">
-      <button id="btnOptPgFlash" class="subplay-btn active" type="button">Option: PG Flash</button>
+      <button id="btnOptPgFlash" class="subplay-btn active" type="button">Texas Flash</button>
       <button id="btnOpt1" class="subplay-btn" type="button">Option: 1</button>
       <button id="btnOpt2" class="subplay-btn" type="button">Option: 2</button>
       <button id="btnOpt3" class="subplay-btn" type="button">Option: 3</button>
       <button id="btnOpt31" class="subplay-btn" type="button">Option: 3.1</button>
       <button id="btnOpt32" class="subplay-btn" type="button">Option: 3.2</button>
+    </div>
+
+    <div id="pressSubBar" class="subplay-bar hidden" role="group" aria-label="4-1 Press Break Options">
+      <button id="btnPressOpt1" class="subplay-btn active" type="button">Option: 1</button>
+      <button id="btnPressOpt2" class="subplay-btn" type="button">Option: 2</button>
+      <button id="btnPressOpt3" class="subplay-btn" type="button">Option: 3</button>
+      <button id="btnPressOpt31" class="subplay-btn" type="button">Option: 3.1</button>
     </div>
 
     <main class="app-body">
@@ -479,8 +491,8 @@
           <div class="speed-group">
             <span>Speed</span>
             <div class="speed-pills" role="group" aria-label="Playback speed">
-              <button class="speed-btn" type="button" data-speed="0.5">0.5x</button>
-              <button class="speed-btn active" type="button" data-speed="1">1x</button>
+              <button class="speed-btn active" type="button" data-speed="0.5">0.5x</button>
+              <button class="speed-btn" type="button" data-speed="1">1x</button>
               <button class="speed-btn" type="button" data-speed="1.5">1.5x</button>
             </div>
           </div>
@@ -548,6 +560,49 @@
             <circle cx="300" cy="75" r="11" fill="none" stroke="#f97316" stroke-width="4" />
           </g>
 
+          <g id="fullCourtLines" style="display:none;">
+            <rect x="0" y="0" width="600" height="940" fill="#d9a066" />
+            <rect x="0" y="0" width="600" height="940" fill="url(#woodPlanks)" />
+            <!-- Outer boundary -->
+            <rect x="20" y="16" width="560" height="908" fill="none" stroke="#ffffff" stroke-width="4" />
+            <!-- Half court line & center circle -->
+            <line x1="20" y1="470" x2="580" y2="470" stroke="#ffffff" stroke-width="4" />
+            <circle cx="300" cy="470" r="60" fill="none" stroke="#ffffff" stroke-width="3.5" />
+            <circle cx="300" cy="470" r="20" fill="none" stroke="#ffffff" stroke-width="2.5" opacity="0.8" />
+
+            <!-- Top Half Court (Opponent Basket) -->
+            <rect x="220" y="16" width="160" height="174" fill="#1e3a5f" fill-opacity="0.84" stroke="#ffffff" stroke-width="4" />
+            <g stroke="#ffffff" stroke-width="3">
+              <line x1="212" y1="128" x2="220" y2="128" />
+              <line x1="212" y1="146" x2="220" y2="146" />
+              <line x1="380" y1="128" x2="388" y2="128" />
+              <line x1="380" y1="146" x2="388" y2="146" />
+            </g>
+            <circle cx="300" cy="190" r="60" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-dasharray="8 8" />
+            <path d="M 240 190 A 60 60 0 0 0 360 190" fill="none" stroke="#ffffff" stroke-width="3.5" />
+            <path d="M 62 16 L 62 75 A 238 238 0 0 0 538 75 L 538 16" fill="none" stroke="#ffffff" stroke-width="4" />
+            <path d="M 262 75 A 38 38 0 0 0 338 75" fill="none" stroke="#ffffff" stroke-width="2.5" opacity="0.85" />
+            <line x1="270" y1="54" x2="330" y2="54" stroke="#ffffff" stroke-width="5" stroke-linecap="round" />
+            <line x1="300" y1="54" x2="300" y2="64" stroke="#f97316" stroke-width="4" />
+            <circle cx="300" cy="75" r="11" fill="none" stroke="#f97316" stroke-width="4" />
+
+            <!-- Bottom Half Court (Inbounds Basket) -->
+            <rect x="220" y="750" width="160" height="174" fill="#1e3a5f" fill-opacity="0.84" stroke="#ffffff" stroke-width="4" />
+            <g stroke="#ffffff" stroke-width="3">
+              <line x1="212" y1="812" x2="220" y2="812" />
+              <line x1="212" y1="794" x2="220" y2="794" />
+              <line x1="380" y1="812" x2="388" y2="812" />
+              <line x1="380" y1="794" x2="388" y2="794" />
+            </g>
+            <circle cx="300" cy="750" r="60" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-dasharray="8 8" />
+            <path d="M 240 750 A 60 60 0 0 1 360 750" fill="none" stroke="#ffffff" stroke-width="3.5" />
+            <path d="M 62 924 L 62 865 A 238 238 0 0 1 538 865 L 538 924" fill="none" stroke="#ffffff" stroke-width="4" />
+            <path d="M 262 865 A 38 38 0 0 1 338 865" fill="none" stroke="#ffffff" stroke-width="2.5" opacity="0.85" />
+            <line x1="270" y1="886" x2="330" y2="886" stroke="#ffffff" stroke-width="5" stroke-linecap="round" />
+            <line x1="300" y1="886" x2="300" y2="876" stroke="#f97316" stroke-width="4" />
+            <circle cx="300" cy="865" r="11" fill="none" stroke="#f97316" stroke-width="4" />
+          </g>
+
           <g id="playLinesLayer"></g>
 
           <circle id="scoreRing" cx="300" cy="75" r="18" fill="none" stroke="#fde047" stroke-width="4" opacity="0" />
@@ -557,6 +612,7 @@
           </g>
 
           <g id="playersLayer"></g>
+          <g id="defendersLayer"></g>
 
           <g id="ballLayer" filter="url(#tokenShadow)">
             <circle id="ballCircle" cx="318" cy="400" r="10" fill="url(#ballGrad)" stroke="#0f172a" stroke-width="1.6" />
@@ -603,7 +659,7 @@
         {
           id: 0,
           pill: '0: Setup',
-          title: 'Option: PG Flash — Setup',
+          title: 'Texas Flash — Setup',
           text: '3-Out, 2-In: 1, 2, and 3 spaced outside the arc; 5 on the left low block and 4 on the right low block.',
           duration: 950,
           positions: START_POS,
@@ -613,7 +669,7 @@
           id: 1,
           pill: '1: 1 → 2',
           title: '1 Passes to 2',
-          text: '1 triggers Option: PG Flash with a crisp pass to 2 on the right wing.',
+          text: '1 triggers Texas Flash with a crisp pass to 2 on the right wing.',
           duration: 1050,
           positions: START_POS,
           ball: { type: 'player', player: 2 }
@@ -636,8 +692,8 @@
         {
           id: 3,
           pill: '3: 1 FT Line',
-          title: '3 Replaces, 5 Cuts, 1 Flashes',
-          text: "3 curls up off 1's screen to the top, 5 cuts across off 4's screen, and 1 flashes to the top of the free throw line.",
+          title: '3 Replaces, 5 Cuts, 1 Flashes — 2 → 1',
+          text: "3 curls up off 1's screen to the top, 5 cuts across off 4's screen, and 1 flashes to the free throw line to catch the pass from 2!",
           duration: 1900,
           positions: {
             1: { x: 300, y: 215 },
@@ -651,721 +707,526 @@
             3: { cx: 155, cy: 385 },
             5: { cx: 296, cy: 215 }
           },
-          ball: { type: 'player', player: 2 }
+          ball: { type: 'player', player: 1 }
         },
         {
           id: 4,
           pill: '4: Score!',
-          title: 'Entry & Score!',
-          text: '2 hits 1 flashing to the free throw line or 5 cutting to the rim for an easy score!',
+          title: '1 Pulls Up & Scores!',
+          text: '1 catches the pass from 2 and knocks down the jumper from the free throw line!',
           duration: 1300,
           positions: {
             1: { x: 300, y: 215 },
             2: { x: 528, y: 274 },
             3: { x: 300, y: 406 },
             4: { x: 230, y: 128 },
-            5: { x: 318, y: 88 }
+            5: { x: 348, y: 148 }
           },
           ball: { type: 'point', x: 300, y: 75 }
         }
       ];
 
-      var PHASES_OPT_1 = [
+      var PHASES_PRESS_OPT_1 = [
         {
           id: 0,
-          pill: '0: Setup',
-          title: 'Option: 1 — Setup',
-          text: '3-Out, 2-In: 1, 2, and 3 spaced outside the arc; 5 on the left low block and 4 on the right low block.',
-          duration: 950,
-          positions: START_POS,
-          ball: { type: 'player', player: 1 }
+          pill: '0: 4-1 Setup',
+          title: '4-1 (Press Break) Option: 1 — Setup',
+          text: '4 inbounds under the right side of the bottom basket; 1, 2, 3, and 5 line up across at elbow height. A yellow defender (X) starts underneath 5.',
+          duration: 1000,
+          positions: {
+            1: { x: 72,  y: 740 },
+            2: { x: 220, y: 740 },
+            3: { x: 380, y: 740 },
+            4: { x: 342, y: 922 },
+            5: { x: 528, y: 740 }
+          },
+          defender: { x: 528, y: 790 },
+          ball: { type: 'player', player: 4 }
         },
         {
           id: 1,
-          pill: '1: 1 → 2',
-          title: '1 Passes to 2',
-          text: '1 triggers Option: 1 with a crisp pass to 2 on the right wing.',
-          duration: 1050,
-          positions: START_POS,
-          ball: { type: 'player', player: 2 }
+          pill: '1: Instant Home Run',
+          title: '5 Streaks & 4 Throws Immediately',
+          text: '5 takes off immediately arcing toward the middle as 4 instantly launches the lead pass out in front! X trails very late. 2 and 3 set the double screen for 1.',
+          duration: 1550,
+          positions: {
+            1: { x: 72,  y: 740 },
+            2: { x: 118, y: 740 },
+            3: { x: 212, y: 830 },
+            4: { x: 342, y: 922 },
+            5: { x: 300, y: 470 }
+          },
+          curves: {
+            5: { cx: 470, cy: 590 }
+          },
+          defender: { x: 465, y: 695 },
+          ball: { type: 'point', x: 300, y: 345 }
         },
         {
           id: 2,
-          pill: '2: Screens',
-          title: '1 & 4 Set Screens',
-          text: '1 sets a screen for 3 on the left wing, and 4 sets the cross-screen for 5.',
-          duration: 1500,
+          pill: '2: 5 Catches & Attacks',
+          title: '5 Runs It Down — 1 Arcs Under',
+          text: '5 sprints to run down the wide-open home-run pass while X is far behind, attacking straight toward the hoop. 1 arcs underneath both screens toward 4.',
+          duration: 1650,
           positions: {
-            1: { x: 115, y: 295 },
-            2: { x: 528, y: 274 },
-            3: { x: 72,  y: 274 },
-            4: { x: 278, y: 128 },
-            5: { x: 230, y: 128 }
-          },
-          ball: { type: 'player', player: 2 }
-        },
-        {
-          id: 3,
-          pill: '3: 5 Cuts & 2 → 5',
-          title: '3 Replaces, 5 Cuts Off Screen — Pass from 2',
-          text: "3 curls up off 1's screen to the top while 1 stays spaced on the left wing (no flash). 5 cuts across the lane off 4's screen and catches the entry pass from 2!",
-          duration: 1700,
-          positions: {
-            1: { x: 72,  y: 274 },
-            2: { x: 528, y: 274 },
-            3: { x: 300, y: 406 },
-            4: { x: 230, y: 128 },
-            5: { x: 348, y: 138 }
+            1: { x: 342, y: 825 },
+            2: { x: 165, y: 640 },
+            3: { x: 255, y: 700 },
+            4: { x: 342, y: 795 },
+            5: { x: 300, y: 128 }
           },
           curves: {
-            3: { cx: 155, cy: 385 },
-            5: { cx: 296, cy: 195 }
+            1: { cx: 150, cy: 905 }
           },
+          defender: { x: 375, y: 500 },
           ball: { type: 'player', player: 5 }
         },
         {
-          id: 4,
-          pill: '4: Score!',
-          title: 'Easy Bucket Underneath — Score!',
-          text: '5 finishes the easy bucket right underneath the rim!',
-          duration: 1300,
+          id: 3,
+          pill: '3: Score!',
+          title: '5 Finishes at the Hoop!',
+          text: 'Wide-open 5 lays it in as 1, 2, 3, and 4 trail the play up the court!',
+          duration: 1350,
           positions: {
-            1: { x: 72,  y: 274 },
-            2: { x: 528, y: 274 },
-            3: { x: 300, y: 406 },
-            4: { x: 230, y: 128 },
-            5: { x: 318, y: 92 }
+            1: { x: 342, y: 560 },
+            2: { x: 210, y: 460 },
+            3: { x: 385, y: 485 },
+            4: { x: 300, y: 640 },
+            5: { x: 300, y: 92 }
           },
+          defender: { x: 345, y: 355 },
           ball: { type: 'point', x: 300, y: 75 }
         }
       ];
 
-      var PHASES_OPT_2 = [
+      var PHASES_PRESS_OPT_2 = [
         {
           id: 0,
-          pill: '0: Setup',
-          title: 'Option: 2 — Setup',
-          text: '3-Out, 2-In: 1, 2, and 3 spaced outside the arc; 5 on the left low block and 4 on the right low block.',
-          duration: 950,
-          positions: START_POS,
-          ball: { type: 'player', player: 1 }
+          pill: '0: 4-1 Setup',
+          title: '4-1 (Press Break) Option: 2 — Setup',
+          text: 'Same 4-1 alignment: 4 inbounds under the right side of the bottom basket; 1, 2, 3, and 5 line up across at elbow height. A yellow defender (X) starts above 5.',
+          duration: 1000,
+          positions: {
+            1: { x: 72,  y: 740 },
+            2: { x: 220, y: 740 },
+            3: { x: 380, y: 740 },
+            4: { x: 342, y: 922 },
+            5: { x: 528, y: 740 }
+          },
+          defender: { x: 528, y: 690 },
+          ball: { type: 'player', player: 4 }
         },
         {
           id: 1,
-          pill: '1: 1 → 2',
-          title: '1 Passes to 2',
-          text: '1 triggers Option: 2 with a crisp pass to 2 on the right wing.',
-          duration: 1050,
-          positions: START_POS,
-          ball: { type: 'player', player: 2 }
+          pill: '1: 5 Streak & Screens',
+          title: '5 Cuts & Double Screen for 1',
+          text: '5 streaks toward half court while X tracks closely. At the same time, 2 screens for 1 and 3 drops to the left side of the paint for the second screen.',
+          duration: 1550,
+          positions: {
+            1: { x: 72,  y: 740 },
+            2: { x: 118, y: 740 },
+            3: { x: 212, y: 830 },
+            4: { x: 342, y: 922 },
+            5: { x: 300, y: 470 }
+          },
+          curves: {
+            5: { cx: 470, cy: 590 }
+          },
+          defender: { x: 300, y: 420 },
+          defenderCurve: { cx: 470, cy: 540 },
+          ball: { type: 'player', player: 4 }
         },
         {
           id: 2,
-          pill: '2: Screens',
-          title: '1 & 4 Set Screens',
-          text: '1 sets a screen for 3 on the left wing, and 4 sets the cross-screen for 5.',
-          duration: 1500,
+          pill: '2: 1 Arcs & 4 → 1',
+          title: '1 Arcs Under Screens — Pass from 4',
+          text: '5 sprints to the left low block as X gets in front of 5. 1 arcs underneath both screens to catch the inbound pass from 4.',
+          duration: 1650,
           positions: {
-            1: { x: 115, y: 295 },
-            2: { x: 528, y: 274 },
-            3: { x: 72,  y: 274 },
-            4: { x: 278, y: 128 },
+            1: { x: 342, y: 825 },
+            2: { x: 118, y: 740 },
+            3: { x: 212, y: 830 },
+            4: { x: 342, y: 922 },
             5: { x: 230, y: 128 }
           },
-          ball: { type: 'player', player: 2 }
+          curves: {
+            1: { cx: 150, cy: 905 }
+          },
+          defender: { x: 230, y: 178 },
+          ball: { type: 'player', player: 1 }
         },
         {
           id: 3,
-          pill: '3: 3 & 5 Cut',
-          title: '3 Replaces & 5 Cuts Off Screen',
-          text: "3 curls up off 1's screen to the top while 1 stays spaced on the left wing. 5 cuts across the lane off 4's screen as 4 slides back to the left block.",
-          duration: 1650,
+          pill: '3: 1 Crosses Half',
+          title: '1 Crosses Half Court — X Steps Up',
+          text: '1 dribbles just past half court. X guarding 5 steps up to stop 1, leaving 5 wide open on the left block.',
+          duration: 1600,
           positions: {
-            1: { x: 72,  y: 274 },
-            2: { x: 528, y: 274 },
-            3: { x: 300, y: 406 },
-            4: { x: 230, y: 128 },
-            5: { x: 348, y: 148 }
+            1: { x: 300, y: 410 },
+            2: { x: 118, y: 740 },
+            3: { x: 212, y: 830 },
+            4: { x: 342, y: 922 },
+            5: { x: 230, y: 128 }
           },
-          curves: {
-            3: { cx: 155, cy: 385 },
-            5: { cx: 296, cy: 195 }
-          },
-          ball: { type: 'player', player: 2 }
+          defender: { x: 288, y: 342 },
+          ball: { type: 'player', player: 1 }
         },
         {
           id: 4,
-          pill: '4: 5 Screens 2',
-          title: '5 Comes Up to Screen for 2',
-          text: "Instead of throwing to 5, 5 comes up after the screen to set a screen for 2 on the right wing.",
-          duration: 1400,
+          pill: '4: 1 → 5',
+          title: '1 Passes to 5 on the Left Block',
+          text: 'With X stepped up on 1, 1 hits 5 wide open on the left block as 2, 3, and 4 start trailing up the court!',
+          duration: 1800,
           positions: {
-            1: { x: 72,  y: 274 },
-            2: { x: 528, y: 274 },
-            3: { x: 300, y: 406 },
-            4: { x: 230, y: 128 },
-            5: { x: 472, y: 256 }
+            1: { x: 300, y: 410 },
+            2: { x: 180, y: 635 },
+            3: { x: 365, y: 660 },
+            4: { x: 320, y: 775 },
+            5: { x: 230, y: 128 }
           },
+          defender: { x: 288, y: 342 },
+          ball: { type: 'player', player: 5 }
+        },
+        {
+          id: 5,
+          pill: '5: Score!',
+          title: '5 Finishes — Easy Bucket!',
+          text: '5 finishes the easy layup at the rim as 2, 3, and 4 trail up the court!',
+          duration: 1450,
+          positions: {
+            1: { x: 300, y: 410 },
+            2: { x: 215, y: 500 },
+            3: { x: 420, y: 530 },
+            4: { x: 300, y: 630 },
+            5: { x: 282, y: 96 }
+          },
+          defender: { x: 288, y: 342 },
+          ball: { type: 'point', x: 300, y: 75 }
+        }
+      ];
+
+      var PHASES_PRESS_OPT_3 = [
+        {
+          id: 0,
+          pill: '0: 4-1 Setup',
+          title: '4-1 (Press Break) Option: 3 — Setup',
+          text: 'Same 4-1 alignment: 4 inbounds under the right side of the bottom basket; 1, 2, 3, and 5 line up across at elbow height. Two defenders (X) start above 1 and 5.',
+          duration: 1000,
+          positions: {
+            1: { x: 72,  y: 740 },
+            2: { x: 220, y: 740 },
+            3: { x: 380, y: 740 },
+            4: { x: 342, y: 922 },
+            5: { x: 528, y: 740 }
+          },
+          defender: { x: 528, y: 690 },
+          defender2: { x: 72, y: 690 },
+          ball: { type: 'player', player: 4 }
+        },
+        {
+          id: 1,
+          pill: '1: Double Screen',
+          title: '5 Cuts & Double Screen for 1',
+          text: '1 waits as 2 goes straight over to screen the yellow X guarding 1, and 3 drops to the left side middle of the paint for the second screen. 5 streaks toward half court while X tracks closely.',
+          duration: 1500,
+          positions: {
+            1: { x: 72,  y: 740 },
+            2: { x: 118, y: 740 },
+            3: { x: 212, y: 830 },
+            4: { x: 342, y: 922 },
+            5: { x: 300, y: 470 }
+          },
+          curves: {
+            5: { cx: 470, cy: 590 }
+          },
+          defender: { x: 300, y: 420 },
+          defenderCurve: { cx: 470, cy: 540 },
+          defender2: { x: 96, y: 706 },
+          ball: { type: 'player', player: 4 }
+        },
+        {
+          id: 2,
+          pill: '2: X Fights Through',
+          title: '1 Arcs Under — X Denies & 1 Goes Deep',
+          text: '1 arcs underneath both screens, but X fights through both screens from 2 and 3 to keep 1 from getting the inbounds. 1 continues up the court toward the right block as 5 settles on the left block.',
+          duration: 1700,
+          positions: {
+            1: { x: 370, y: 470 },
+            2: { x: 118, y: 740 },
+            3: { x: 212, y: 830 },
+            4: { x: 342, y: 922 },
+            5: { x: 230, y: 128 }
+          },
+          curves: {
+            1: { cx: 245, cy: 1090 }
+          },
+          defender: { x: 230, y: 178 },
+          defender2: { x: 356, y: 510 },
+          defender2Curve: { cx: 235, cy: 1045 },
+          ball: { type: 'player', player: 4 }
+        },
+        {
+          id: 3,
+          pill: '3: 3 Slants Up',
+          title: '3 Slants Up to Screen — 2 Waits',
+          text: 'With 1 denied, 3 slants up diagonally to the bottom right of 2 to set the screen while 2 waits patiently. 1 reaches the right block opposite 5.',
+          duration: 1300,
+          positions: {
+            1: { x: 370, y: 128 },
+            2: { x: 118, y: 740 },
+            3: { x: 158, y: 772 },
+            4: { x: 342, y: 922 },
+            5: { x: 230, y: 128 }
+          },
+          defender: { x: 230, y: 178 },
+          defender2: { x: 370, y: 178 },
+          ball: { type: 'player', player: 4 }
+        },
+        {
+          id: 4,
+          pill: '4: 2 Arcs & 4 → 2',
+          title: '2 Arcs Under Screen — Pass from 4',
+          text: "Once 3's screen is set, 2 arcs underneath toward 4 and catches the inbound pass.",
+          duration: 1500,
+          positions: {
+            1: { x: 370, y: 128 },
+            2: { x: 342, y: 825 },
+            3: { x: 158, y: 772 },
+            4: { x: 342, y: 922 },
+            5: { x: 230, y: 128 }
+          },
+          curves: {
+            2: { cx: 185, cy: 845 }
+          },
+          defender: { x: 230, y: 178 },
+          defender2: { x: 370, y: 178 },
           ball: { type: 'player', player: 2 }
         },
         {
           id: 5,
-          pill: '5: 2 → 3',
-          title: '2 Passes to 3 at Top',
-          text: '2 throws the ball up to 3 at the top of the key.',
-          duration: 1100,
+          pill: '5: 2 Crosses Half',
+          title: '2 Crosses Half Court — X Steps Up',
+          text: '2 dribbles just past half court. The X guarding 1 steps up to stop 2, leaving 1 wide open on the right block.',
+          duration: 1600,
           positions: {
-            1: { x: 72,  y: 274 },
-            2: { x: 528, y: 274 },
-            3: { x: 300, y: 406 },
-            4: { x: 230, y: 128 },
-            5: { x: 472, y: 256 }
+            1: { x: 370, y: 128 },
+            2: { x: 300, y: 410 },
+            3: { x: 158, y: 772 },
+            4: { x: 342, y: 922 },
+            5: { x: 230, y: 128 }
           },
-          ball: { type: 'player', player: 3 }
+          defender: { x: 230, y: 178 },
+          defender2: { x: 312, y: 342 },
+          ball: { type: 'player', player: 2 }
         },
         {
           id: 6,
-          pill: '6: 2 Rolls, 5 Pops',
-          title: '2 Rolls to Basket, 5 Floats Up — Pass from 3',
-          text: "2 rolls off 5's screen straight to the basket and catches the pass from 3 in stride, while 5 floats up to replace 2 above the arc!",
-          duration: 1550,
+          pill: '6: 2 → 1',
+          title: '2 Passes to 1 Under the Basket',
+          text: 'With X stepped up on 2, 2 throws the pass to 1 wide open on the right block as 3 and 4 start trailing up the court!',
+          duration: 1800,
           positions: {
-            1: { x: 72,  y: 274 },
-            2: { x: 375, y: 195 },
-            3: { x: 300, y: 406 },
-            4: { x: 230, y: 128 },
-            5: { x: 528, y: 274 }
+            1: { x: 370, y: 128 },
+            2: { x: 300, y: 410 },
+            3: { x: 380, y: 630 },
+            4: { x: 320, y: 775 },
+            5: { x: 230, y: 128 }
           },
-          curves: {
-            2: { cx: 430, cy: 315 }
-          },
-          ball: { type: 'player', player: 2 }
+          defender: { x: 230, y: 178 },
+          defender2: { x: 312, y: 342 },
+          ball: { type: 'player', player: 1 }
         },
         {
           id: 7,
           pill: '7: Score!',
-          title: 'Score!',
-          text: '2 finishes an easy layup at the rim!',
-          duration: 1300,
+          title: '1 Finishes — Easy Bucket!',
+          text: '1 finishes the easy layup at the rim as 3 and 4 trail up the court!',
+          duration: 1450,
           positions: {
-            1: { x: 72,  y: 274 },
-            2: { x: 318, y: 92 },
-            3: { x: 300, y: 406 },
-            4: { x: 230, y: 128 },
-            5: { x: 528, y: 274 }
+            1: { x: 318, y: 96 },
+            2: { x: 300, y: 410 },
+            3: { x: 435, y: 520 },
+            4: { x: 300, y: 630 },
+            5: { x: 230, y: 128 }
           },
+          defender: { x: 230, y: 178 },
+          defender2: { x: 312, y: 342 },
           ball: { type: 'point', x: 300, y: 75 }
         }
       ];
 
-      var PHASES_OPT_3 = [
+      var PHASES_PRESS_OPT_31 = [
         {
           id: 0,
-          pill: '0: Setup',
-          title: 'Option: 3 — Setup',
-          text: '3-Out, 2-In: 1, 2, and 3 spaced outside the arc; 5 on the left low block and 4 on the right low block.',
-          duration: 950,
-          positions: START_POS,
-          ball: { type: 'player', player: 1 }
-        },
-        {
-          id: 1,
-          pill: '1: 1 → 2',
-          title: '1 Passes to 2',
-          text: '1 triggers Option: 3 with a crisp pass to 2 on the right wing.',
-          duration: 1050,
-          positions: START_POS,
-          ball: { type: 'player', player: 2 }
-        },
-        {
-          id: 2,
-          pill: '2: Screens',
-          title: '1 & 4 Set Screens',
-          text: '1 sets a screen for 3 on the left wing, and 4 sets the cross-screen for 5.',
-          duration: 1500,
+          pill: '0: 4-1 Setup',
+          title: '4-1 (Press Break) Option: 3.1 — Setup',
+          text: 'Same 4-1 alignment: 4 inbounds under the right side of the bottom basket; 1, 2, 3, and 5 line up across at elbow height. Two defenders (X) start above 1 and 5.',
+          duration: 1000,
           positions: {
-            1: { x: 115, y: 295 },
-            2: { x: 528, y: 274 },
-            3: { x: 72,  y: 274 },
-            4: { x: 278, y: 128 },
-            5: { x: 230, y: 128 }
+            1: { x: 72,  y: 740 },
+            2: { x: 220, y: 740 },
+            3: { x: 380, y: 740 },
+            4: { x: 342, y: 922 },
+            5: { x: 528, y: 740 }
           },
-          ball: { type: 'player', player: 2 }
-        },
-        {
-          id: 3,
-          pill: '3: 3 & 5 Cut',
-          title: '3 Replaces & 5 Cuts Off Screen',
-          text: "3 curls up off 1's screen to the top while 1 stays spaced on the left wing. 5 cuts across the lane off 4's screen as 4 slides back to the left block.",
-          duration: 1650,
-          positions: {
-            1: { x: 72,  y: 274 },
-            2: { x: 528, y: 274 },
-            3: { x: 300, y: 406 },
-            4: { x: 230, y: 128 },
-            5: { x: 348, y: 148 }
-          },
-          curves: {
-            3: { cx: 155, cy: 385 },
-            5: { cx: 296, cy: 195 }
-          },
-          ball: { type: 'player', player: 2 }
-        },
-        {
-          id: 4,
-          pill: '4: 5 Screens 2',
-          title: '5 Comes Up to Screen for 2',
-          text: '5 comes up after the screen to set a screen for 2 on the right wing.',
-          duration: 1400,
-          positions: {
-            1: { x: 72,  y: 274 },
-            2: { x: 528, y: 274 },
-            3: { x: 300, y: 406 },
-            4: { x: 230, y: 128 },
-            5: { x: 472, y: 256 }
-          },
-          ball: { type: 'player', player: 2 }
-        },
-        {
-          id: 5,
-          pill: '5: 2 → 3',
-          title: '2 Passes to 3 at Top',
-          text: '2 throws the ball up to 3 at the top of the key.',
-          duration: 1100,
-          positions: {
-            1: { x: 72,  y: 274 },
-            2: { x: 528, y: 274 },
-            3: { x: 300, y: 406 },
-            4: { x: 230, y: 128 },
-            5: { x: 472, y: 256 }
-          },
-          ball: { type: 'player', player: 3 }
-        },
-        {
-          id: 6,
-          pill: '6: 2 Block, 3 → 5',
-          title: '2 Rolls Around 5 to Block, 5 Pops, 3 Looks Then → 5',
-          text: "3 holds the ball for a beat looking at the cutting 2 as 2 rolls around 5's screen toward the lane and resets on the right low block across from 4. Then 3 hits 5 floating up above the arc!",
-          duration: 1850,
-          ballDelay: 0.45,
-          positions: {
-            1: { x: 72,  y: 274 },
-            2: { x: 370, y: 128 },
-            3: { x: 300, y: 406 },
-            4: { x: 230, y: 128 },
-            5: { x: 528, y: 274 }
-          },
-          curves: {
-            2: { cx: 430, cy: 315 }
-          },
-          ball: { type: 'player', player: 5 }
-        },
-        {
-          id: 7,
-          pill: '7: 2 & 3 Screen',
-          title: '2 Screens 4 & 3 Screens 1',
-          text: 'At the same time 2 steps across to set a cross-screen for 4 on the left low block, 3 goes to set a screen for 1 on the left wing.',
-          duration: 1300,
-          positions: {
-            1: { x: 72,  y: 274 },
-            2: { x: 278, y: 128 },
-            3: { x: 115, y: 295 },
-            4: { x: 230, y: 128 },
-            5: { x: 528, y: 274 }
-          },
-          ball: { type: 'player', player: 5 }
-        },
-        {
-          id: 8,
-          pill: '8: 4 Cuts & 5 → 4',
-          title: '4 Comes Across, 1 Up Top, 3 Replaces — Pass from 5',
-          text: "4 cuts across the lane off 2's screen and catches the entry pass from 5 right at the rim. At the same time, 1 comes off 3's screen up to the top of the key and 3 replaces 1 on the left wing!",
-          duration: 1400,
-          positions: {
-            1: { x: 300, y: 406 },
-            2: { x: 278, y: 128 },
-            3: { x: 72,  y: 274 },
-            4: { x: 348, y: 138 },
-            5: { x: 528, y: 274 }
-          },
-          curves: {
-            1: { cx: 155, cy: 385 },
-            4: { cx: 296, cy: 195 }
-          },
+          defender: { x: 528, y: 690 },
+          defender2: { x: 72, y: 690 },
           ball: { type: 'player', player: 4 }
         },
         {
-          id: 9,
-          pill: '9: Score!',
-          title: 'Easy Bucket — Score!',
-          text: '4 finishes the easy bucket underneath!',
-          duration: 1300,
-          positions: {
-            1: { x: 300, y: 406 },
-            2: { x: 278, y: 128 },
-            3: { x: 72,  y: 274 },
-            4: { x: 318, y: 92 },
-            5: { x: 528, y: 274 }
-          },
-          ball: { type: 'point', x: 300, y: 75 }
-        }
-      ];
-
-      var PHASES_OPT_31 = [
-        {
-          id: 0,
-          pill: '0: Setup',
-          title: 'Option: 3.1 — Setup',
-          text: '3-Out, 2-In: 1, 2, and 3 spaced outside the arc; 5 on the left low block and 4 on the right low block.',
-          duration: 950,
-          positions: START_POS,
-          ball: { type: 'player', player: 1 }
-        },
-        {
           id: 1,
-          pill: '1: 1 → 2',
-          title: '1 Passes to 2',
-          text: '1 triggers Option: 3.1 with a crisp pass to 2 on the right wing.',
-          duration: 1050,
-          positions: START_POS,
-          ball: { type: 'player', player: 2 }
+          pill: '1: Double Screen',
+          title: '5 Cuts & Double Screen for 1',
+          text: '1 waits as 2 goes straight over to screen the yellow X guarding 1, and 3 drops to the left side middle of the paint for the second screen. 5 streaks toward half court while X tracks closely.',
+          duration: 1500,
+          positions: {
+            1: { x: 72,  y: 740 },
+            2: { x: 118, y: 740 },
+            3: { x: 212, y: 830 },
+            4: { x: 342, y: 922 },
+            5: { x: 300, y: 470 }
+          },
+          curves: {
+            5: { cx: 470, cy: 590 }
+          },
+          defender: { x: 300, y: 420 },
+          defenderCurve: { cx: 470, cy: 540 },
+          defender2: { x: 96, y: 706 },
+          ball: { type: 'player', player: 4 }
         },
         {
           id: 2,
-          pill: '2: Screens',
-          title: '1 & 4 Set Screens',
-          text: '1 sets a screen for 3 on the left wing, and 4 sets the cross-screen for 5.',
-          duration: 1500,
+          pill: '2: X Fights Through',
+          title: '1 Arcs Under — X Denies & 1 Goes Deep',
+          text: '1 arcs underneath both screens, but X fights through both screens from 2 and 3 to keep 1 from getting the inbounds. 1 continues up the court toward the right block as 5 settles on the left block.',
+          duration: 1700,
           positions: {
-            1: { x: 115, y: 295 },
-            2: { x: 528, y: 274 },
-            3: { x: 72,  y: 274 },
-            4: { x: 278, y: 128 },
+            1: { x: 370, y: 470 },
+            2: { x: 118, y: 740 },
+            3: { x: 212, y: 830 },
+            4: { x: 342, y: 922 },
             5: { x: 230, y: 128 }
           },
-          ball: { type: 'player', player: 2 }
+          curves: {
+            1: { cx: 245, cy: 1090 }
+          },
+          defender: { x: 230, y: 178 },
+          defender2: { x: 356, y: 510 },
+          defender2Curve: { cx: 235, cy: 1045 },
+          ball: { type: 'player', player: 4 }
         },
         {
           id: 3,
-          pill: '3: 3 & 5 Cut',
-          title: '3 Replaces & 5 Cuts Off Screen',
-          text: "3 curls up off 1's screen to the top while 1 stays spaced on the left wing. 5 cuts across the lane off 4's screen as 4 slides back to the left block.",
-          duration: 1650,
+          pill: '3: 3 Slants Up',
+          title: '3 Slants Up to Screen — 2 Waits',
+          text: 'With 1 denied, 3 slants up diagonally to the bottom right of 2 to set the screen while 2 waits patiently. 1 reaches the right block opposite 5.',
+          duration: 1300,
           positions: {
-            1: { x: 72,  y: 274 },
-            2: { x: 528, y: 274 },
-            3: { x: 300, y: 406 },
-            4: { x: 230, y: 128 },
-            5: { x: 348, y: 148 }
+            1: { x: 370, y: 128 },
+            2: { x: 118, y: 740 },
+            3: { x: 158, y: 772 },
+            4: { x: 342, y: 922 },
+            5: { x: 230, y: 128 }
           },
-          curves: {
-            3: { cx: 155, cy: 385 },
-            5: { cx: 296, cy: 195 }
-          },
-          ball: { type: 'player', player: 2 }
+          defender: { x: 230, y: 178 },
+          defender2: { x: 370, y: 178 },
+          ball: { type: 'player', player: 4 }
         },
         {
           id: 4,
-          pill: '4: 5 Screens 2',
-          title: '5 Comes Up to Screen for 2',
-          text: '5 comes up after the screen to set a screen for 2 on the right wing.',
-          duration: 1400,
+          pill: '4: 2 Arcs & 4 → 2',
+          title: '2 Arcs Under Screen — Pass from 4',
+          text: "Once 3's screen is set, 2 arcs underneath toward 4 and catches the inbound pass.",
+          duration: 1500,
           positions: {
-            1: { x: 72,  y: 274 },
-            2: { x: 528, y: 274 },
-            3: { x: 300, y: 406 },
-            4: { x: 230, y: 128 },
-            5: { x: 472, y: 256 }
+            1: { x: 370, y: 128 },
+            2: { x: 342, y: 825 },
+            3: { x: 158, y: 772 },
+            4: { x: 342, y: 922 },
+            5: { x: 230, y: 128 }
           },
+          curves: {
+            2: { cx: 185, cy: 845 }
+          },
+          defender: { x: 230, y: 178 },
+          defender2: { x: 370, y: 178 },
           ball: { type: 'player', player: 2 }
         },
         {
           id: 5,
-          pill: '5: 2 → 3',
-          title: '2 Passes to 3 at Top',
-          text: '2 throws the ball up to 3 at the top of the key.',
-          duration: 1100,
+          pill: '5: 2 Crosses Half',
+          title: '2 Crosses Half Court — X Steps Up',
+          text: '2 dribbles just past half court. The X guarding 1 steps up to stop 2, leaving 1 wide open on the right block.',
+          duration: 1600,
           positions: {
-            1: { x: 72,  y: 274 },
-            2: { x: 528, y: 274 },
-            3: { x: 300, y: 406 },
-            4: { x: 230, y: 128 },
-            5: { x: 472, y: 256 }
-          },
-          ball: { type: 'player', player: 3 }
-        },
-        {
-          id: 6,
-          pill: '6: 2 Block, 3 → 1',
-          title: '2 Rolls Around 5 to Block, 3 Swings to 1',
-          text: "3 holds for a beat looking at the cutting 2 as 2 rolls around 5's screen to the right low block and 5 pops above the arc. Instead of going back right to 5, 3 passes left to 1!",
-          duration: 2100,
-          ballDelay: 0.65,
-          positions: {
-            1: { x: 72,  y: 274 },
-            2: { x: 370, y: 128 },
-            3: { x: 300, y: 406 },
-            4: { x: 230, y: 128 },
-            5: { x: 528, y: 274 }
-          },
-          curves: {
-            2: { cx: 430, cy: 315 }
-          },
-          ball: { type: 'player', player: 1 }
-        },
-        {
-          id: 7,
-          pill: '7: 3 & 4 Screen',
-          title: '3 Screens 5 & 4 Screens 2',
-          text: '3 moves to screen for 5 on the right wing, and at the same time 4 steps across to set a cross-screen for 2 on the right low block.',
-          duration: 1300,
-          positions: {
-            1: { x: 72,  y: 274 },
-            2: { x: 370, y: 128 },
-            3: { x: 485, y: 295 },
-            4: { x: 322, y: 128 },
-            5: { x: 528, y: 274 }
-          },
-          ball: { type: 'player', player: 1 }
-        },
-        {
-          id: 8,
-          pill: '8: Switch & 1 → 2',
-          title: '3 & 5 Switch, 2 Cuts — Pass from 1',
-          text: "3 and 5 switch spots (5 rotates up top, 3 takes the right wing), while 2 cuts across the lane off 4's screen and catches the entry pass from 1!",
-          duration: 1400,
-          positions: {
-            1: { x: 72,  y: 274 },
-            2: { x: 252, y: 138 },
-            3: { x: 528, y: 274 },
-            4: { x: 322, y: 128 },
-            5: { x: 300, y: 406 }
-          },
-          curves: {
-            5: { cx: 445, cy: 385 },
-            2: { cx: 304, cy: 195 }
-          },
-          ball: { type: 'player', player: 2 }
-        },
-        {
-          id: 9,
-          pill: '9: Score!',
-          title: 'Easy Bucket — Score!',
-          text: '2 finishes the easy bucket underneath!',
-          duration: 1300,
-          positions: {
-            1: { x: 72,  y: 274 },
-            2: { x: 282, y: 92 },
-            3: { x: 528, y: 274 },
-            4: { x: 322, y: 128 },
-            5: { x: 300, y: 406 }
-          },
-          ball: { type: 'point', x: 300, y: 75 }
-        }
-      ];
-
-      var PHASES_OPT_32 = [
-        {
-          id: 0,
-          pill: '0: Setup',
-          title: 'Option: 3.2 — Setup',
-          text: '3-Out, 2-In: 1, 2, and 3 spaced outside the arc; 5 on the left low block and 4 on the right low block.',
-          duration: 950,
-          positions: START_POS,
-          ball: { type: 'player', player: 1 }
-        },
-        {
-          id: 1,
-          pill: '1: 1 → 2',
-          title: '1 Passes to 2',
-          text: '1 triggers Option: 3.2 with a crisp pass to 2 on the right wing.',
-          duration: 1050,
-          positions: START_POS,
-          ball: { type: 'player', player: 2 }
-        },
-        {
-          id: 2,
-          pill: '2: Screens',
-          title: '1 & 4 Set Screens',
-          text: '1 sets a screen for 3 on the left wing, and 4 sets the cross-screen for 5.',
-          duration: 1500,
-          positions: {
-            1: { x: 115, y: 295 },
-            2: { x: 528, y: 274 },
-            3: { x: 72,  y: 274 },
-            4: { x: 278, y: 128 },
+            1: { x: 370, y: 128 },
+            2: { x: 300, y: 410 },
+            3: { x: 158, y: 772 },
+            4: { x: 342, y: 922 },
             5: { x: 230, y: 128 }
           },
+          defender: { x: 230, y: 178 },
+          defender2: { x: 312, y: 342 },
           ball: { type: 'player', player: 2 }
-        },
-        {
-          id: 3,
-          pill: '3: 3 & 5 Cut',
-          title: '3 Replaces & 5 Cuts Off Screen',
-          text: "3 curls up off 1's screen to the top while 1 stays spaced on the left wing. 5 cuts across the lane off 4's screen as 4 slides back to the left block.",
-          duration: 1650,
-          positions: {
-            1: { x: 72,  y: 274 },
-            2: { x: 528, y: 274 },
-            3: { x: 300, y: 406 },
-            4: { x: 230, y: 128 },
-            5: { x: 348, y: 148 }
-          },
-          curves: {
-            3: { cx: 155, cy: 385 },
-            5: { cx: 296, cy: 195 }
-          },
-          ball: { type: 'player', player: 2 }
-        },
-        {
-          id: 4,
-          pill: '4: 5 Screens 2',
-          title: '5 Comes Up to Screen for 2',
-          text: '5 comes up after the screen to set a screen for 2 on the right wing.',
-          duration: 1400,
-          positions: {
-            1: { x: 72,  y: 274 },
-            2: { x: 528, y: 274 },
-            3: { x: 300, y: 406 },
-            4: { x: 230, y: 128 },
-            5: { x: 472, y: 256 }
-          },
-          ball: { type: 'player', player: 2 }
-        },
-        {
-          id: 5,
-          pill: '5: 2 → 3',
-          title: '2 Passes to 3 at Top',
-          text: '2 throws the ball up to 3 at the top of the key.',
-          duration: 1100,
-          positions: {
-            1: { x: 72,  y: 274 },
-            2: { x: 528, y: 274 },
-            3: { x: 300, y: 406 },
-            4: { x: 230, y: 128 },
-            5: { x: 472, y: 256 }
-          },
-          ball: { type: 'player', player: 3 }
         },
         {
           id: 6,
-          pill: '6: 2 Block, 3 → 1',
-          title: '2 Rolls Around 5 to Block, 3 Swings to 1',
-          text: "3 holds for a beat looking at the cutting 2 as 2 rolls around 5's screen to the right low block and 5 pops above the arc. Then 3 passes left to 1!",
-          duration: 2100,
-          ballDelay: 0.65,
+          pill: '6: 2 → 1',
+          title: '2 Passes to 1 Under the Basket',
+          text: 'With X stepped up on 2, 2 throws the pass to 1 wide open on the right block as 3 and 4 start trailing up the court! Anticipating the pass, 5\'s defender immediately starts dropping over to guard 1.',
+          duration: 1800,
           positions: {
-            1: { x: 72,  y: 274 },
-            2: { x: 370, y: 128 },
-            3: { x: 300, y: 406 },
-            4: { x: 230, y: 128 },
-            5: { x: 528, y: 274 }
+            1: { x: 370, y: 128 },
+            2: { x: 300, y: 410 },
+            3: { x: 380, y: 630 },
+            4: { x: 320, y: 775 },
+            5: { x: 230, y: 128 }
           },
-          curves: {
-            2: { cx: 430, cy: 315 }
-          },
+          defender: { x: 318, y: 138 },
+          defender2: { x: 312, y: 342 },
           ball: { type: 'player', player: 1 }
         },
         {
           id: 7,
-          pill: '7: 3 & 4 Screen',
-          title: '3 Screens 5 & 4 Screens 2',
-          text: '3 moves to screen for 5 on the right wing, and at the same time 4 steps across to set a cross-screen for 2 on the right low block.',
-          duration: 1300,
+          pill: '7: X Rotates, 1 → 5',
+          title: 'X Guards 1 — 1 Dumps to 5',
+          text: 'Seeing the yellow X guarding 5 already dropped over to stop the shot, 1 immediately passes across the lane to wide-open 5 on the left block!',
+          duration: 1550,
           positions: {
-            1: { x: 72,  y: 274 },
-            2: { x: 370, y: 128 },
-            3: { x: 485, y: 295 },
-            4: { x: 322, y: 128 },
-            5: { x: 528, y: 274 }
+            1: { x: 370, y: 128 },
+            2: { x: 300, y: 410 },
+            3: { x: 415, y: 565 },
+            4: { x: 305, y: 685 },
+            5: { x: 230, y: 128 }
           },
-          ball: { type: 'player', player: 1 }
-        },
-        {
-          id: 8,
-          pill: '8: Switch & 2 Cuts',
-          title: '3 & 5 Switch, 2 Cuts — 1 Looks',
-          text: "3 and 5 switch spots (5 rotates up top, 3 takes the right wing), while 2 cuts across off 4's screen. If 2 isn't open, 1 keeps the ball and reads the shot or next screen!",
-          duration: 1400,
-          positions: {
-            1: { x: 72,  y: 274 },
-            2: { x: 252, y: 148 },
-            3: { x: 528, y: 274 },
-            4: { x: 370, y: 128 },
-            5: { x: 300, y: 406 }
-          },
-          curves: {
-            5: { cx: 445, cy: 385 },
-            2: { cx: 304, cy: 195 }
-          },
-          ball: { type: 'player', player: 1 }
-        },
-        {
-          id: 9,
-          pill: '9: 2 Screens 1',
-          title: '2 Comes Up to Screen for 1',
-          text: 'Instead of passing inside, 2 comes up after the cut to set a screen for 1 on the left wing.',
-          duration: 1400,
-          positions: {
-            1: { x: 72,  y: 274 },
-            2: { x: 128, y: 256 },
-            3: { x: 528, y: 274 },
-            4: { x: 370, y: 128 },
-            5: { x: 300, y: 406 }
-          },
-          ball: { type: 'player', player: 1 }
-        },
-        {
-          id: 10,
-          pill: '10: 1 → 5',
-          title: '1 Passes to 5 at Top',
-          text: '1 throws the ball up to 5 at the top of the key.',
-          duration: 1100,
-          positions: {
-            1: { x: 72,  y: 274 },
-            2: { x: 128, y: 256 },
-            3: { x: 528, y: 274 },
-            4: { x: 370, y: 128 },
-            5: { x: 300, y: 406 }
-          },
+          defender: { x: 332, y: 130 },
+          defender2: { x: 312, y: 342 },
           ball: { type: 'player', player: 5 }
         },
         {
-          id: 11,
-          pill: '11: 1 Cuts & 5 → 1',
-          title: '1 Cuts to Basket, 2 Pops — Pass from 5',
-          text: "1 cuts around 2's screen straight to the basket and catches the pass from 5 in stride, while 2 pops above the arc to replace 1!",
-          duration: 1550,
+          id: 8,
+          pill: '8: Score!',
+          title: '5 Finishes — Easy Bucket!',
+          text: 'Wide-open 5 finishes the easy layup at the rim as 3 and 4 trail up the court!',
+          duration: 1450,
           positions: {
-            1: { x: 225, y: 195 },
-            2: { x: 72,  y: 274 },
-            3: { x: 528, y: 274 },
-            4: { x: 370, y: 128 },
-            5: { x: 300, y: 406 }
+            1: { x: 370, y: 128 },
+            2: { x: 300, y: 410 },
+            3: { x: 435, y: 520 },
+            4: { x: 300, y: 630 },
+            5: { x: 282, y: 96 }
           },
-          curves: {
-            1: { cx: 170, cy: 315 }
-          },
-          ball: { type: 'player', player: 1 }
-        },
-        {
-          id: 12,
-          pill: '12: Score!',
-          title: 'Easy Layup — Score!',
-          text: '1 finishes an easy layup at the rim!',
-          duration: 1300,
-          positions: {
-            1: { x: 282, y: 92 },
-            2: { x: 72,  y: 274 },
-            3: { x: 528, y: 274 },
-            4: { x: 370, y: 128 },
-            5: { x: 300, y: 406 }
-          },
+          defender: { x: 328, y: 132 },
+          defender2: { x: 312, y: 342 },
           ball: { type: 'point', x: 300, y: 75 }
         }
       ];
 
+      var courtSvg = document.getElementById('courtSvg');
+      var courtLines = document.getElementById('courtLines');
+      var fullCourtLines = document.getElementById('fullCourtLines');
       var playersLayer = document.getElementById('playersLayer');
+      var defendersLayer = document.getElementById('defendersLayer');
       var playLinesLayer = document.getElementById('playLinesLayer');
       var ballCircle = document.getElementById('ballCircle');
       var ballSeam1 = document.getElementById('ballSeam1');
@@ -1389,6 +1250,11 @@
       var catPress = document.getElementById('catPress');
       var catInbounds = document.getElementById('catInbounds');
       var texasSubBar = document.getElementById('texasSubBar');
+      var pressSubBar = document.getElementById('pressSubBar');
+      var btnPressOpt1 = document.getElementById('btnPressOpt1');
+      var btnPressOpt2 = document.getElementById('btnPressOpt2');
+      var btnPressOpt3 = document.getElementById('btnPressOpt3');
+      var btnPressOpt31 = document.getElementById('btnPressOpt31');
 
       var btnOptPgFlash = document.getElementById('btnOptPgFlash');
       var btnOpt1 = document.getElementById('btnOpt1');
@@ -1400,7 +1266,9 @@
       var btnSideLeft = document.getElementById('btnSideLeft');
       var btnSideRight = document.getElementById('btnSideRight');
 
+      var activeCategory = 'texas';
       var activeOption = 'pgflash';
+      var activePressOption = 'opt1';
       var isFlipped = false;
       var PHASES = PHASES_PG_FLASH;
       var currentPhase = 0;
@@ -1409,10 +1277,12 @@
       var isPlaying = false;
       var isTransitioning = false;
       var transitionStart = 0;
-      var playbackSpeed = 1;
+      var playbackSpeed = 0.5;
       var rafId = null;
       var pauseTimer = null;
       var playerNodes = {};
+      var defenderNode = null;
+      var defender2Node = null;
 
       function createSvgEl(tag, attrs) {
         var el = document.createElementNS(SVG_NS, tag);
@@ -1491,6 +1361,39 @@
           playersLayer.appendChild(g);
           playerNodes[p.id] = g;
         });
+
+        defendersLayer.innerHTML = '';
+        var dg = createSvgEl('g', {
+          id: 'defender-x',
+          filter: 'url(#tokenShadow)',
+          style: 'display:none;'
+        });
+        dg.appendChild(createSvgEl('circle', {
+          cx: 0, cy: 0, r: 17, fill: '#facc15', stroke: '#000000', 'stroke-width': 2.6
+        }));
+        var xt = createSvgEl('text', {
+          x: 0, y: 5.5, 'text-anchor': 'middle', fill: '#000000', 'font-size': 16, 'font-weight': 900
+        });
+        xt.textContent = 'X';
+        dg.appendChild(xt);
+        defendersLayer.appendChild(dg);
+        defenderNode = dg;
+
+        var dg2 = createSvgEl('g', {
+          id: 'defender-x2',
+          filter: 'url(#tokenShadow)',
+          style: 'display:none;'
+        });
+        dg2.appendChild(createSvgEl('circle', {
+          cx: 0, cy: 0, r: 17, fill: '#facc15', stroke: '#000000', 'stroke-width': 2.6
+        }));
+        var xt2 = createSvgEl('text', {
+          x: 0, y: 5.5, 'text-anchor': 'middle', fill: '#000000', 'font-size': 16, 'font-weight': 900
+        });
+        xt2.textContent = 'X';
+        dg2.appendChild(xt2);
+        defendersLayer.appendChild(dg2);
+        defender2Node = dg2;
       }
 
       function initPills() {
@@ -1528,39 +1431,62 @@
         playLinesLayer.innerHTML = '';
         if (!toggleLines.checked) return;
 
-        if (activeOption === 'opt32') {
+        if (activeCategory === 'press') {
+          if (activePressOption === 'opt3' || activePressOption === 'opt31') {
+            if (phaseIdx === 1) {
+              addCurve(528, 740, 470, 590, 312, 486, '#f97316', 'arrowCut');
+              addScreenTBar(220, 740, 128, 740);
+              addScreenTBar(380, 740, 224, 822);
+            } else if (phaseIdx === 2) {
+              addCurve(72, 740, 245, 1090, 358, 492, '#60a5fa', 'arrowOne');
+              addLine({ x1: 300, y1: 450, x2: 236, y2: 148, stroke: '#f97316', 'stroke-width': 3.5, 'stroke-dasharray': '6 5', 'marker-end': 'url(#arrowCut)' });
+            } else if (phaseIdx === 3) {
+              addScreenTBar(212, 830, 164, 778);
+              addLine({ x1: 370, y1: 450, x2: 370, y2: 148, stroke: '#60a5fa', 'stroke-width': 3.5, 'stroke-dasharray': '6 5', 'marker-end': 'url(#arrowOne)' });
+            } else if (phaseIdx === 4) {
+              addCurve(118, 740, 185, 845, 326, 822, '#f97316', 'arrowCut');
+              addLine({ x1: 342, y1: 902, x2: 342, y2: 846, stroke: '#ffffff', 'stroke-width': 3.5, 'marker-end': 'url(#arrowPass)' });
+            } else if (phaseIdx === 5) {
+              addLine({ x1: 342, y1: 806, x2: 302, y2: 432, stroke: '#f97316', 'stroke-width': 3.5, 'stroke-dasharray': '6 5', 'marker-end': 'url(#arrowCut)' });
+            } else if (phaseIdx === 6) {
+              addLine({ x1: 306, y1: 392, x2: 364, y2: 148, stroke: '#ffffff', 'stroke-width': 3.5, 'marker-end': 'url(#arrowPass)' });
+            } else if (phaseIdx === 7 && activePressOption === 'opt31') {
+              addLine({ x1: 350, y1: 128, x2: 250, y2: 128, stroke: '#ffffff', 'stroke-width': 3.5, 'marker-end': 'url(#arrowPass)' });
+            } else if (phaseIdx === 8 && activePressOption === 'opt31') {
+              addLine({ x1: 244, y1: 120, x2: 282, y2: 96, stroke: '#f97316', 'stroke-width': 3.5, 'stroke-dasharray': '6 5', 'marker-end': 'url(#arrowCut)' });
+            } else if (phaseIdx === 7) {
+              addLine({ x1: 356, y1: 120, x2: 318, y2: 96, stroke: '#60a5fa', 'stroke-width': 3.5, 'stroke-dasharray': '6 5', 'marker-end': 'url(#arrowOne)' });
+            }
+            return;
+          }
+          if (activePressOption === 'opt2') {
+            if (phaseIdx === 1) {
+              addCurve(528, 740, 470, 590, 312, 486, '#f97316', 'arrowCut');
+              addScreenTBar(220, 740, 128, 740);
+              addScreenTBar(380, 740, 224, 822);
+            } else if (phaseIdx === 2) {
+              addCurve(72, 740, 150, 905, 324, 830, '#60a5fa', 'arrowOne');
+              addLine({ x1: 300, y1: 450, x2: 236, y2: 148, stroke: '#f97316', 'stroke-width': 3.5, 'stroke-dasharray': '6 5', 'marker-end': 'url(#arrowCut)' });
+              addLine({ x1: 342, y1: 902, x2: 342, y2: 846, stroke: '#ffffff', 'stroke-width': 3.5, 'marker-end': 'url(#arrowPass)' });
+            } else if (phaseIdx === 3) {
+              addLine({ x1: 342, y1: 806, x2: 302, y2: 432, stroke: '#60a5fa', 'stroke-width': 3.5, 'stroke-dasharray': '6 5', 'marker-end': 'url(#arrowOne)' });
+            } else if (phaseIdx === 4) {
+              addLine({ x1: 294, y1: 392, x2: 236, y2: 148, stroke: '#ffffff', 'stroke-width': 3.5, 'marker-end': 'url(#arrowPass)' });
+            } else if (phaseIdx === 5) {
+              addLine({ x1: 244, y1: 120, x2: 282, y2: 96, stroke: '#f97316', 'stroke-width': 3.5, 'stroke-dasharray': '6 5', 'marker-end': 'url(#arrowCut)' });
+            }
+            return;
+          }
           if (phaseIdx === 1) {
-            addLine({ x1: 318, y1: 396, x2: 508, y2: 286, stroke: '#ffffff', 'stroke-width': 3, 'marker-end': 'url(#arrowPass)' });
+            addCurve(528, 740, 470, 590, 312, 486, '#f97316', 'arrowCut');
+            addLine({ x1: 342, y1: 902, x2: 303, y2: 365, stroke: '#ffffff', 'stroke-width': 3.5, 'marker-end': 'url(#arrowPass)' });
+            addScreenTBar(220, 740, 128, 740);
+            addScreenTBar(380, 740, 224, 822);
           } else if (phaseIdx === 2) {
-            addScreenTBar(284, 396, 132, 305);
-            addScreenTBar(352, 128, 296, 128);
+            addCurve(72, 740, 150, 905, 326, 834, '#60a5fa', 'arrowOne');
+            addLine({ x1: 300, y1: 450, x2: 300, y2: 148, stroke: '#f97316', 'stroke-width': 3.5, 'stroke-dasharray': '6 5', 'marker-end': 'url(#arrowCut)' });
           } else if (phaseIdx === 3) {
-            addCurve(72, 274, 155, 385, 282, 404, '#f97316', 'arrowCut');
-            addCurve(230, 128, 296, 195, 338, 144, '#f97316', 'arrowCut');
-          } else if (phaseIdx === 4) {
-            addScreenTBar(358, 162, 464, 248);
-          } else if (phaseIdx === 5) {
-            addLine({ x1: 510, y1: 286, x2: 318, y2: 396, stroke: '#ffffff', 'stroke-width': 3, 'marker-end': 'url(#arrowPass)' });
-          } else if (phaseIdx === 6) {
-            addCurve(528, 274, 430, 315, 370, 128, '#f97316', 'arrowCut');
-            addLine({ x1: 472, y1: 256, x2: 518, y2: 271, stroke: '#60a5fa', 'stroke-width': 3.5, 'stroke-dasharray': '6 5', 'marker-end': 'url(#arrowOne)' });
-            addLine({ x1: 282, y1: 396, x2: 90, y2: 284, stroke: '#ffffff', 'stroke-width': 3, 'marker-end': 'url(#arrowPass)' });
-          } else if (phaseIdx === 7) {
-            addScreenTBar(316, 396, 468, 305);
-            addScreenTBar(248, 128, 304, 128);
-          } else if (phaseIdx === 8) {
-            addCurve(528, 274, 445, 385, 318, 404, '#60a5fa', 'arrowOne');
-            addCurve(370, 128, 304, 195, 262, 144, '#f97316', 'arrowCut');
-          } else if (phaseIdx === 9) {
-            addScreenTBar(242, 162, 136, 248);
-          } else if (phaseIdx === 10) {
-            addLine({ x1: 90, y1: 286, x2: 282, y2: 396, stroke: '#ffffff', 'stroke-width': 3, 'marker-end': 'url(#arrowPass)' });
-          } else if (phaseIdx === 11) {
-            addCurve(72, 274, 170, 315, 225, 195, '#f97316', 'arrowCut');
-            addLine({ x1: 128, y1: 256, x2: 82, y2: 271, stroke: '#60a5fa', 'stroke-width': 3.5, 'stroke-dasharray': '6 5', 'marker-end': 'url(#arrowOne)' });
-            addLine({ x1: 294, y1: 386, x2: 232, y2: 214, stroke: '#ffffff', 'stroke-width': 3, 'marker-end': 'url(#arrowPass)' });
-          } else if (phaseIdx === 12) {
-            addLine({ x1: 232, y1: 180, x2: 286, y2: 102, stroke: '#f97316', 'stroke-width': 3.5, 'stroke-dasharray': '6 5', 'marker-end': 'url(#arrowCut)' });
+            addLine({ x1: 300, y1: 112, x2: 300, y2: 88, stroke: '#f97316', 'stroke-width': 3.5, 'stroke-dasharray': '6 5', 'marker-end': 'url(#arrowCut)' });
           }
           return;
         }
@@ -1674,6 +1600,9 @@
           addCurve(72, 274, 155, 385, 282, 404, '#f97316', 'arrowCut');
           addCurve(230, 128, 296, 215, 348, 148, '#f97316', 'arrowCut');
           addCurve(115, 295, 210, 275, 286, 223, '#60a5fa', 'arrowOne');
+          addLine({ x1: 510, y1: 268, x2: 318, y2: 219, stroke: '#ffffff', 'stroke-width': 3, 'marker-end': 'url(#arrowPass)' });
+        } else if (phaseIdx === 4) {
+          addLine({ x1: 300, y1: 196, x2: 300, y2: 92, stroke: '#60a5fa', 'stroke-width': 3.5, 'stroke-dasharray': '6 5', 'marker-end': 'url(#arrowOne)' });
         }
       }
 
@@ -1751,6 +1680,32 @@
         var b0 = getBallPosForPhase(fromIdx, fromIdx, toIdx, t);
         var b1 = getBallPosForPhase(toIdx, fromIdx, toIdx, t);
         setBallPos(mirrorX(b0.x + (b1.x - b0.x) * ballT), b0.y + (b1.y - b0.y) * ballT);
+
+        var d0 = PHASES[fromIdx].defender;
+        var d1 = PHASES[toIdx].defender;
+        if (defenderNode && d0 && d1) {
+          defenderNode.style.display = 'block';
+          var dCurve = PHASES[toIdx].defenderCurve;
+          var dPos = (dCurve && fromIdx < toIdx)
+            ? quadBezier(d0, { x: dCurve.cx, y: dCurve.cy }, d1, t)
+            : { x: d0.x + (d1.x - d0.x) * t, y: d0.y + (d1.y - d0.y) * t };
+          defenderNode.setAttribute('transform', 'translate(' + mirrorX(dPos.x) + ', ' + dPos.y + ')');
+        } else if (defenderNode) {
+          defenderNode.style.display = 'none';
+        }
+
+        var d2_0 = PHASES[fromIdx].defender2;
+        var d2_1 = PHASES[toIdx].defender2;
+        if (defender2Node && d2_0 && d2_1) {
+          defender2Node.style.display = 'block';
+          var d2Curve = PHASES[toIdx].defender2Curve;
+          var d2Pos = (d2Curve && fromIdx < toIdx)
+            ? quadBezier(d2_0, { x: d2Curve.cx, y: d2Curve.cy }, d2_1, t)
+            : { x: d2_0.x + (d2_1.x - d2_0.x) * t, y: d2_0.y + (d2_1.y - d2_0.y) * t };
+          defender2Node.setAttribute('transform', 'translate(' + mirrorX(d2Pos.x) + ', ' + d2Pos.y + ')');
+        } else if (defender2Node) {
+          defender2Node.style.display = 'none';
+        }
       }
 
       function animateLoop(now) {
@@ -1817,10 +1772,43 @@
       }
 
       function setActiveCategory(cat) {
+        stopPlayback();
+        activeCategory = cat;
         catTexas.classList.toggle('active', cat === 'texas');
         catPress.classList.toggle('active', cat === 'press');
         catInbounds.classList.toggle('active', cat === 'inbounds');
         texasSubBar.classList.toggle('hidden', cat !== 'texas');
+        pressSubBar.classList.toggle('hidden', cat !== 'press');
+        courtSvg.parentElement.classList.toggle('full-court-mode', cat === 'press');
+
+        if (cat === 'press') {
+          courtSvg.setAttribute('viewBox', '0 0 600 940');
+          courtLines.style.display = 'none';
+          fullCourtLines.style.display = 'block';
+          switchPressOption(activePressOption);
+        } else {
+          courtSvg.setAttribute('viewBox', '0 0 600 500');
+          courtLines.style.display = 'block';
+          fullCourtLines.style.display = 'none';
+          switchTexasOption(activeOption);
+        }
+      }
+
+      function switchPressOption(opt) {
+        stopPlayback();
+        activePressOption = opt;
+        btnPressOpt1.classList.toggle('active', opt === 'opt1');
+        btnPressOpt2.classList.toggle('active', opt === 'opt2');
+        btnPressOpt3.classList.toggle('active', opt === 'opt3');
+        btnPressOpt31.classList.toggle('active', opt === 'opt31');
+        if (opt === 'opt31') PHASES = PHASES_PRESS_OPT_31;
+        else if (opt === 'opt3') PHASES = PHASES_PRESS_OPT_3;
+        else if (opt === 'opt2') PHASES = PHASES_PRESS_OPT_2;
+        else PHASES = PHASES_PRESS_OPT_1;
+        currentPhase = 0;
+        initPills();
+        renderFrame(0, 0, 1);
+        updateUI(0);
       }
 
       function switchTexasOption(opt) {
@@ -1860,6 +1848,11 @@
       catTexas.addEventListener('click', function () { setActiveCategory('texas'); });
       catPress.addEventListener('click', function () { setActiveCategory('press'); });
       catInbounds.addEventListener('click', function () { setActiveCategory('inbounds'); });
+
+      btnPressOpt1.addEventListener('click', function () { switchPressOption('opt1'); });
+      btnPressOpt2.addEventListener('click', function () { switchPressOption('opt2'); });
+      btnPressOpt3.addEventListener('click', function () { switchPressOption('opt3'); });
+      btnPressOpt31.addEventListener('click', function () { switchPressOption('opt31'); });
 
       btnOptPgFlash.addEventListener('click', function () { switchTexasOption('pgflash'); });
       btnOpt1.addEventListener('click', function () { switchTexasOption('opt1'); });
