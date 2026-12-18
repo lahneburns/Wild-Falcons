@@ -436,6 +436,113 @@
       border-color: #93c5fd;
       font-weight: 800;
     }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 10px 8px 28px;
+      }
+
+      .app-header {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 12px 14px;
+        gap: 10px;
+      }
+
+      .header-right {
+        width: 100%;
+      }
+
+      .side-toggle {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .side-btn {
+        width: 100%;
+        padding: 8px 10px;
+        text-align: center;
+      }
+
+      .category-bar {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+        padding: 10px 12px;
+      }
+
+      .cat-btn {
+        width: 100%;
+        padding: 9px 8px;
+        font-size: 11.5px;
+        text-align: center;
+      }
+
+      #catInbounds {
+        grid-column: span 2;
+      }
+
+      .subplay-bar {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 6px;
+        padding: 8px 12px;
+      }
+
+      .subplay-btn {
+        width: 100%;
+        padding: 8px 6px;
+        text-align: center;
+      }
+
+      .app-body {
+        padding: 12px;
+        gap: 10px;
+      }
+
+      .controls-bar {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 10px 12px;
+        gap: 10px;
+      }
+
+      .btn-row {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 6px;
+        width: 100%;
+      }
+
+      .ctrl-btn,
+      .ctrl-btn.primary {
+        width: 100%;
+        min-width: 0;
+        padding: 10px 4px;
+        font-size: 12px;
+        text-align: center;
+      }
+
+      .options-row {
+        justify-content: space-between;
+        width: 100%;
+        gap: 8px;
+      }
+
+      .callout-box {
+        padding: 12px 14px;
+      }
+
+      .step-pills {
+        gap: 5px;
+      }
+
+      .pill-btn {
+        padding: 8px 4px;
+        font-size: 10.5px;
+      }
+    }
   </style>
 </head>
 <body>
